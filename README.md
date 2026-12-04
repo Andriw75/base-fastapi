@@ -61,4 +61,5 @@ La API correrá por defecto en `http://127.0.0.1:8000`.
 
 * El contenedor de servicios (`ServiceContainer`) se usa para registrar y resolver dependencias automáticamente.
 * `AuthRouter` maneja login, logout, verificación de permisos y API Key.
+* Los usuarios demo `user` y `andriwdv` solo se crean si definís `DEMO_USER_PASSWORD` y `DEMO_ADMIN_PASSWORD` en `.env`; no hay contraseñas por defecto.
 * Para detalles de implementación y rutas, revisar `application/auth/auth.py`.

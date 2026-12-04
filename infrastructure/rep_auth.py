@@ -70,10 +70,26 @@ import bcrypt
 
 class UserService(IDataUser):
     def __init__(self):
-        self._users_db = {
-            "user" : UserDb(id=1, name="user", password=self._hash_password("123"), permissions=["Rep_RecImg"]),
-            "andriwdv": UserDb(id=2, name="andriwdv", password=self._hash_password("abc1okv14"), permissions=["Rep_RecImg", "DatasetDetectionRep","ModelsDetectRep"])
-        }
+        self._users_db = {}
+
+        demo_user_password = os.environ.get("DEMO_USER_PASSWORD", "")
+        demo_admin_password = os.environ.get("DEMO_ADMIN_PASSWORD", "")
+
+        if demo_user_password:
+            self._users_db["user"] = UserDb(
+                id=1,
+                name="user",
+                password=self._hash_password(demo_user_password),
+                permissions=["Rep_RecImg"],
+            )
+
+        if demo_admin_password:
+            self._users_db["andriwdv"] = UserDb(
+                id=2,
+                name="andriwdv",
+                password=self._hash_password(demo_admin_password),
+                permissions=["Rep_RecImg", "DatasetDetectionRep", "ModelsDetectRep"],
+            )
 
     def _hash_password(self, password: str) -> str:
         salt = bcrypt.gensalt()
